@@ -1,0 +1,33 @@
+\section{Key Results, Limitations \& Next Steps}
+
+\subsection{Summary of Synthetic Pilot Results}
+All metrics in \Cref{tab:btp_summary} are generated from \textbf{synthetic / pilot placeholder data} via \texttt{python -m btp\_agri\_pilot.generate\_btp\_artifacts}.
+
+\begin{table}[H]
+    \centering
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] 24-Hour Held-Out Forecasting & Digital Twin Summary.}
+    \label{tab:btp_summary}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        \textbf{Model / Subsystem} & \textbf{Skill} & \textbf{RMSE (kW)} & \textbf{PICP (80\%)} & \textbf{MPIW (kW)} \\
+        \midrule
+        Persistence (Lag-24h) & $0.9120$ & $0.7097$ & --- & --- \\
+        SequenceHook (Ridge, $W=24$) & $0.9954$ & $0.1662$ & --- & --- \\
+        Quantile GBDT (\texttt{sklearn\_gbr}) + CQR & $0.9846$ & $0.3020$ & $1.000$ & $1.3944$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Limitations}
+\begin{itemize}
+    \item \textbf{Software-only branch:} No physical ESP32/LoRa hardware, MQTT/serial ingestion, or live field sensor data is connected in this branch.
+    \item \textbf{Synthetic data:} Synthetic diurnal curves yield optimistic Skill ($>0.98$) compared to real cloud-transient field telemetry; Fold 2 CV Skill dropped to $0.0$ due to synthetic regime transitions in that narrow window.
+    \item \textbf{Fallback backend:} \texttt{lightgbm} and \texttt{torch} are not installed in the current environment, so \texttt{sklearn\_gbr} and Ridge sequence hooks were executed.
+\end{itemize}
+
+\subsection{Next Steps for Hardware Integration}
+\begin{enumerate}
+    \item Connect ESP32/LoRa gateway telemetry (CSV/MQTT stream) into \texttt{btp\_agri\_pilot.forecasting} with the same schema.
+    \item Replace synthetic PV/load profiles with real field logs and re-calibrate \texttt{SplitConformalCalibrator} on multi-week cloud regimes.
+    \item Install \texttt{lightgbm} and \texttt{torch} in the deployment environment for full-scale quantile and LSTM/GRU benchmarking.
+\end{enumerate}

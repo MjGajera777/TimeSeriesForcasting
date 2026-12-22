@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[noabbrev,capitalise]{cleveref}
+
+\graphicspath{{../figures/}}
+
+\usepackage{titlesec}
+\titleformat{\section}[hang]
+  {\normalfont\Large\bfseries}{Section \thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.8cm}
+
+    {\Huge \textbf{Solar-Powered IoT Energy Monitoring with AI-ML Forecasting Over Wireless Mesh}}\\[0.4cm]
+    {\Large \textbf{Rural Agriculture Pilot --- Software-Only BTP Adaptation}}\\[1.4cm]
+
+    {\Large \textbf{Project Sponsor / Grant:} SELC-Funded Project}\\[0.3cm]
+    {\Large \textbf{Faculty Supervisor:} Prof.\ Rutu Parekh}\\[0.3cm]
+    {\Large \textbf{Institution:} Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)}\\[1.6cm]
+
+    {\large \textbf{Branch:} \texttt{btp/solar-agri-forecasting} (adapted from AFM Group-8 Panel Pipeline)}\\[0.4cm]
+    {\large \textbf{Status:} Software-Only Simulation & Methodology Transfer --- \textit{All Metrics Synthetic / Pilot Placeholder Data}}\\[2cm]
+
+    \vfill
+\end{titlepage}
+
+\begin{abstract}
+This report documents the software-only BTP adaptation of the Applied Forecasting Methods (AFM) panel time-series pipeline to Prof.\ Rutu Parekh's SELC-funded project, \textit{``Solar-Powered IoT Energy Monitoring with AI-ML Forecasting Over Wireless Mesh: Rural Agriculture Pilot.''} Rather than hardcoding financial tickers or sample weights, the transferable statistical diagnostics, horizon-aware feature framing, leakage-safe expanding time-based K-fold validation, quantile regression, and split-conformal calibration are refactored into a generic package (\texttt{btp\_agri\_pilot/}).
+
+Because physical LoRa/ESP32 field nodes are not yet deployed in this branch, all telemetry, forecasts, and wireless mesh statistics reported here are explicitly labeled as \textbf{synthetic / pilot placeholder data}. On a 14-day (336-hour) synthetic rural solar PV and irrigation load stream with injected sensor spikes, the diurnal MAD outlier layer flags all 2 injected solar anomalies and 1 load anomaly, joint ADF+KPSS diagnostics confirm stationarity ($p_{\text{ADF}} < 10^{-4}$, $p_{\text{KPSS}} = 0.100$), and an 80\% split-conformalized quantile forecaster (\texttt{sklearn\_gbr} fallback) achieves a 24-hour held-out weighted Skill of $0.9846$ ($\text{RMSE} = 0.3020\text{ kW}$, $\text{PICP} = 1.000$, $\text{MPIW} = 1.3944\text{ kW}$). Feeding these calibrated intervals into a 4-node wireless mesh and gateway digital twin yields a $94.79\%$ packet delivery rate, $92.8\text{ ms}$ p95 latency, and $9/24$ uncertainty-aware irrigation pump dispatch hours without violating the $25\%$ battery state-of-charge guard.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+
+\input{sections/01_problem_statement}
+\input{sections/02_eda_and_schema}
+\input{sections/03_forecasting_pipeline}
+\input{sections/04_uncertainty_and_anomalies}
+\input{sections/05_digital_twin_mesh}
+\input{sections/06_results_limitations_next_steps}
+
+\end{document}
