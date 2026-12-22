@@ -8,6 +8,8 @@
 
 **Primary Deliverables:** [`Report.pdf`](Report.pdf) (LaTeX source in [`report/main.tex`](report/main.tex)) · [`Mid_presentation.pdf`](Mid_presentation.pdf) · [`Final_presentation.pdf`](Final_presentation.pdf)
 
+> **Branch Delta (`btp/solar-agri-forecasting`):** This branch keeps `main`'s hedge fund notebooks, `Report.pdf`, and `report/sections/*.tex` intact, and adds a modular, software-only BTP adaptation under [`btp_agri_pilot/`](btp_agri_pilot/README.md) for Prof. Rutu Parekh's SELC-funded rural agriculture solar-IoT project. Run `python -m btp_agri_pilot.agri_pilot_demo` and `python -m btp_agri_pilot.twin_mesh_sim` for synthetic/placeholder demos.
+
 ---
 
 ## Table of Contents
