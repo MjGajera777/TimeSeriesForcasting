@@ -1,0 +1,15 @@
+\section{Problem Statement \& Rural Agriculture Pilot Framing}
+
+\subsection{Project Context}
+Off-grid rural agricultural installations rely on distributed solar photovoltaic (PV) arrays, battery storage, and wireless sensor-actuator networks to automate irrigation while protecting equipment from deep discharge. Under Prof.\ Rutu Parekh's SELC-funded project (\textit{``Solar-Powered IoT Energy Monitoring with AI-ML Forecasting Over Wireless Mesh: Rural Agriculture Pilot''}), field nodes measure solar irradiance, PV generation, ambient temperature, soil moisture, and pump load over a multi-hop wireless mesh.
+
+\subsection{Methodological Transfer from the AFM Panel Pipeline}
+The original Applied Forecasting Methods (AFM) repository (\texttt{01\_eda.ipynb}--\texttt{05\_two-model-approach-with-time-based-k-fold.ipynb}) established four core engineering principles on anonymised financial panels:
+\begin{enumerate}
+    \item \textbf{Diagnostic-first stationarity gating:} Joint ADF + KPSS testing and $d=1$ differencing before model selection.
+    \item \textbf{Leakage-safe temporal validation:} Expanding-window time-based K-fold splits ($\max t_{\text{train}} < \min t_{\text{val}}$).
+    \item \textbf{Non-recursive quantile + conformal intervals:} Predicting calibrated $[q_{0.10}, q_{0.50}, q_{0.90}]$ bands rather than brittle point estimates.
+    \item \textbf{Uncertainty-aware decision rules:} Gating downstream actions on lower-bound margins and volatility drift ratios.
+\end{enumerate}
+
+In \texttt{btp\_agri\_pilot/}, these patterns are decoupled from financial identifiers and refactored into three modular components: \texttt{forecasting.py}, \texttt{agri\_pilot\_demo.py}, and \texttt{twin\_mesh\_sim.py}. All numerical results in this document are \textbf{synthetic / pilot placeholder data} pending real hardware telemetry.

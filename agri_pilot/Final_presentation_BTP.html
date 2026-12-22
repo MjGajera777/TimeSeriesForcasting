@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BTP Rural Agriculture Solar-IoT Pilot Presentation</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f3f4f6; color: #111827; }
+  .slide { max-width: 1040px; margin: 28px auto; background: #fff; padding: 36px 44px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  h1, h2 { color: #1e3a8a; margin-top: 0; }
+  .badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+  img { max-width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 8px; margin-top: 12px; }
+  li { margin: 8px 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <h1>Solar-Powered IoT Energy Monitoring with AI-ML Forecasting Over Wireless Mesh</h1>
+    <p><strong>Rural Agriculture Pilot</strong> · SELC-Funded Project · Supervisor: <strong>Prof. Rutu Parekh</strong> · DA-IICT</p>
+    <p class="badge">SYNTHETIC / PILOT PLACEHOLDER DATA — Software-Only BTP Branch (btp/solar-agri-forecasting)</p>
+  </div>
+  <div class="slide">
+    <h2>1. Telemetry & EDA Diagnostics</h2>
+    <img src="figures/01_eda_solar_load_diurnal.png" alt="EDA Diurnal">
+    <img src="figures/02_stationarity_acf_diagnostics.png" alt="Stationarity">
+  </div>
+  <div class="slide">
+    <h2>2. Outlier/Drift Detection & Forecasting Pipeline</h2>
+    <img src="figures/03_outlier_drift_detection.png" alt="Outlier Drift">
+    <img src="figures/04_kfold_cv_and_baselines.png" alt="KFold Baselines">
+  </div>
+  <div class="slide">
+    <h2>3. Conformal Intervals & Digital Twin Mesh Sim</h2>
+    <p>24h Quantile GBDT (<code>sklearn_gbr</code>): Skill=<strong>0.9846</strong>, RMSE=<strong>0.3020 kW</strong>, PICP=<strong>1.000</strong> | Mesh PDR=<strong>94.79%</strong>, Pump=<strong>9/24h</strong></p>
+    <img src="figures/05_conformal_forecast_intervals.png" alt="Conformal Intervals">
+    <img src="figures/06_digital_twin_mesh_sim.png" alt="Digital Twin Mesh">
+  </div>
+</body>
+</html>

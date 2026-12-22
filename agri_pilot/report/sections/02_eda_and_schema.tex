@@ -1,0 +1,28 @@
+\section{Data Schema \& Exploratory Data Analysis}
+
+\subsection{Generic Telemetry Schema}
+Unlike the financial panel indexed by \texttt{(code, sub\_code, sub\_category, horizon, ts\_index)}, \texttt{btp\_agri\_pilot} operates on a generic IoT schema indexed by \texttt{(node\_id, timestamp)} with physical covariates:
+\begin{itemize}
+    \item \texttt{irradiance\_wm2} ($\text{W/m}^2$), \texttt{ambient\_temp\_c} ($^\circ\text{C}$), and \texttt{soil\_moisture\_pct} ($\%$).
+    \item \texttt{solar\_kw} (target PV generation, $\text{kW}$) and \texttt{load\_kw} (base shed + irrigation pump load, $\text{kW}$).
+    \item \texttt{battery\_soc\_pct} ($\%$), clamped within $[15\%, 98\%]$ in the synthetic generator.
+\end{itemize}
+
+\subsection{Synthetic 14-Day Stream \& Stationarity Diagnostics}
+\texttt{simulate\_rural\_agri\_telemetry()} generates $336$ hourly observations ($14\text{ days}$) for \texttt{farm\_gateway\_01} with clear diurnal solar curves ($06{:}00$--$18{:}00$), morning ($07{:}00$--$10{:}00$) and evening ($16{:}00$--$19{:}00$) pump spikes, and 3 injected sensor anomalies plus a late-window attenuation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{01_eda_solar_load_diurnal.png}
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] 14-day hourly solar PV and farm load stream (left) with flagged injected anomalies, and 24-hour diurnal cycle (right).}
+    \label{fig:eda_diurnal}
+\end{figure}
+
+Running \texttt{check\_stationarity()} on the cleaned \texttt{solar\_kw} series ($n=336$) yields $\text{ADF} = -4.9907$ ($p = 2.32 \times 10^{-5}$) and $\text{KPSS} = 0.0128$ ($p = 0.100$), classifying the stream as \textbf{stationary} with first-differenced ADF $p = 1.41 \times 10^{-24}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{02_stationarity_acf_diagnostics.png}
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] 24-hour rolling mean/std and ACF of raw vs.\ first-differenced ($d=1$) \texttt{solar\_kw}.}
+    \label{fig:stationarity_acf}
+\end{figure}

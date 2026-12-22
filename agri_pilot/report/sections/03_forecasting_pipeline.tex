@@ -1,0 +1,18 @@
+\section{Forecasting Pipeline}
+
+\subsection{Horizon-Aware Feature Framing}
+\texttt{build\_horizon\_features()} constructs grouped lags ($\{1, 2, 3, 24\}$ hours), rolling means and standard deviations ($\{4, 24\}$ hours), first differences ($d=1$), and cyclical diurnal encodings ($\sin(2\pi h/24), \cos(2\pi h/24)$) for any target and covariate list.
+
+\subsection{Leakage-Safe Time-Based K-Fold \& Model Hooks}
+\texttt{TimeBasedKFold(n\_splits=3, min\_train\_fraction=0.45)} partitions the $311$-row training/calibration slice into expanding chronological folds without future leakage. Two model interfaces are provided:
+\begin{itemize}
+    \item \texttt{LGBMQuantileForecaster}: Trains quantile models ($q \in \{0.10, 0.50, 0.90\}$) using LightGBM when available, or \texttt{sklearn.ensemble.GradientBoostingRegressor(loss="quantile")} (\texttt{sklearn\_gbr}) as a zero-config fallback, with row-wise monotonicity enforcement.
+    \item \texttt{SequenceForecasterHook}: Sliding-window ($W=24$) autoregressive interface supporting custom PyTorch trainers or a built-in Ridge baseline.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{04_kfold_cv_and_baselines.png}
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] 3-fold expanding chronological split (left) and 24-hour held-out Skill/RMSE comparison across Persistence, SequenceHook (Ridge), and Quantile Median (\texttt{sklearn\_gbr}).}
+    \label{fig:kfold_baselines}
+\end{figure}

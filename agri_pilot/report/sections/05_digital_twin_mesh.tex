@@ -1,0 +1,21 @@
+\section{Digital Twin \& Wireless Mesh Simulation}
+
+\subsection{Multi-Node Mesh & Gateway Energy Balance}
+\texttt{twin\_mesh\_sim.py} models four wireless mesh nodes (\texttt{soil\_node\_north}, \texttt{soil\_node\_south}, \texttt{weather\_station}, \texttt{pump\_controller}) across 1--2 hops to the solar gateway. Per-hop link loss ($2\%$--$5\%$), retry latency, and idle/TX power draw are simulated hourly alongside a $12\text{ kWh}$ gateway battery digital twin.
+
+\subsection{Uncertainty-Aware Irrigation Pump Dispatch}
+Mirroring the conservative risk gates in \texttt{10\_actions.tex}, pump dispatch ($1.5\text{ kW}$) uses the lower conformal bound $\hat{y}^{(0.10)}$ and gateway battery SoC headroom:
+\begin{itemize}
+    \item \texttt{SHED\_LOAD\_BATTERY\_GUARD} if $\text{SoC} \le 25\%$;
+    \item \texttt{DISPATCH\_PUMP} if $\hat{y}^{(0.10)} \ge 0.65\,P_{\text{pump}}$ or ($\text{SoC} > 40\%$ and $\hat{y}^{(0.50)} \ge 0.50\,P_{\text{pump}}$);
+    \item \texttt{HOLD\_LOW\_SOLAR\_MARGIN} otherwise.
+\end{itemize}
+
+Across the 24-hour synthetic horizon, the mesh achieves $94.79\%$ packet delivery, $92.8\text{ ms}$ p95 latency, $78.30\%$ minimum node SoC, $9/24$ pump dispatch hours, and $38.24\%$ final gateway SoC ($0$ battery-guard violations).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{06_digital_twin_mesh_sim.png}
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] Gateway battery SoC trajectory with pump dispatch markers (left) and per-node mesh PDR vs.\ p95 latency (right).}
+    \label{fig:twin_mesh}
+\end{figure}

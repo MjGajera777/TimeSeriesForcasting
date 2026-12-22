@@ -1,0 +1,21 @@
+\section{Uncertainty Quantification \& Anomaly Detection}
+
+\subsection{Diurnal MAD Outlier & Volatility Drift Checks}
+Field sensors on rural farms experience transient spikes and dropouts. Because solar generation is zero at night, naive rolling-median filters falsely flag midday peaks. \texttt{detect\_outliers\_and\_drift()} instead computes residuals relative to the same hour-of-day median and flags readings with robust MAD $|z| > 4.0$ or negative values. On the synthetic stream, it isolates all \textbf{2} injected solar spikes and \textbf{1} load spike, while reporting a volatility drift ratio of $0.921$ (below the $1.50$ retraining trigger).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{03_outlier_drift_detection.png}
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] Diurnal MAD $|z|$-score anomaly detection (left) and 24-hour rolling volatility drift ratio (right).}
+    \label{fig:outlier_drift}
+\end{figure}
+
+\subsection{Split-Conformalized Quantile Intervals}
+\texttt{SplitConformalCalibrator(alpha=0.20, clip\_min=0.0)} computes conformity scores $E_i = \max(\hat{q}_{0.10,i} - y_i,\; y_i - \hat{q}_{0.90,i})$ on the reserved 48-hour calibration slice with finite-sample level $(1-\alpha)(n_{\text{cal}}+1)/n_{\text{cal}}$, yielding $\hat{q} = 0.0000\text{ kW}$ on this synthetic run and non-negative calibrated bands $[\hat{l}, \hat{u}]$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{05_conformal_forecast_intervals.png}
+    \caption{[SYNTHETIC / PILOT PLACEHOLDER] 24-hour held-out solar forecast with 80\% conformalized prediction intervals ($\text{Skill}=0.9846$, $\text{PICP}=1.000$, $\text{MPIW}=1.3944\text{ kW}$).}
+    \label{fig:conformal_intervals}
+\end{figure}

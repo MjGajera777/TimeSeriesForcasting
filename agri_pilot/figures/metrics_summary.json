@@ -1,0 +1,58 @@
+{
+  "backend": "sklearn_gbr",
+  "stationarity": {
+    "n_obs": 336,
+    "adf_stat": -4.99070978366479,
+    "adf_pvalue": 2.3152155072257835e-05,
+    "kpss_stat": 0.012767934210838492,
+    "kpss_pvalue": 0.1,
+    "verdict": "stationary",
+    "diff1_adf_pvalue": 1.4073859700942414e-24,
+    "diff1_stationary": true
+  },
+  "anomaly_drift": {
+    "n_rows": 336,
+    "outlier_counts": {
+      "solar_kw": 2,
+      "load_kw": 1
+    },
+    "drift_ratio": 0.9213772861577424,
+    "drift_triggered": false
+  },
+  "cv_skills": [
+    0.9873229251725176,
+    0.0,
+    0.9920993127236336
+  ],
+  "conformal_q_hat": 0.0,
+  "eval_24h": {
+    "quantile_gbdt": {
+      "skill": 0.9846426366161252,
+      "rmse": 0.3020237474302732,
+      "mae": 0.17880622097384336,
+      "picp": 1.0,
+      "wpicp": 1.0,
+      "mpiw": 1.3944441921736281,
+      "wmpiw": 1.3944441921736281,
+      "nmpiw": 0.3729525998041154,
+      "winkler": 1.3944441921736281
+    },
+    "persistence_lag24": {
+      "skill": 0.9119750916979387,
+      "rmse": 0.7097174912935641
+    },
+    "sequence_ridge_w24": {
+      "skill": 0.9953733010885565,
+      "rmse": 0.16622230504469993
+    }
+  },
+  "twin_mesh_summary": {
+    "n_steps": 24.0,
+    "mesh_pdr": 0.9479166666666666,
+    "mesh_latency_p95_ms": 92.8140369584926,
+    "min_node_soc_pct": 78.30378378378367,
+    "pump_dispatch_hours": 9.0,
+    "battery_guard_hours": 0.0,
+    "final_gateway_soc_pct": 38.24315087581554
+  }
+}
